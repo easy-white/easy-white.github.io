@@ -134,7 +134,7 @@ else {
   if (sim) {
     results.forEach((r) => (r.note = 'הדמיה'));
     $('[data-results-kicker]').textContent = 'הדמיה';
-    $('[data-results-fine]').textContent = 'התמונות הן הדמיה להמחשה בלבד ואינן תוצאות של לקוחות. התוצאה משתנה מאדם לאדם.';
+    $('[data-results-fine]')?.remove();
   }
   const arrows = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg>';
   resEl.innerHTML = results.map((r, i) => `
