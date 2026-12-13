@@ -48,10 +48,12 @@ window.EW = {
      שומרים בתיקייה assets/results ורושמים כאן, לדוגמה:
      { before: "assets/results/1-before.jpg", after: "assets/results/1-after.jpg", note: "אחרי טיפול אחד" }
      note — לא חובה. כל עוד אין תמונות, הסקשן לא מוצג באתר. */
+  resultsSimulation: true,   // true = התמונות הן הדמיה (נוצרו ב־AI). כשמגיעות תמונות אמיתיות מהטלפון: false
   results: [
-    { before: "", after: "", note: "" },
-    { before: "", after: "", note: "" },
-    { before: "", after: "", note: "" }
+    { before: "assets/results/1-before.webp", after: "assets/results/1-after.webp", note: "" },
+    { before: "assets/results/2-before.webp", after: "assets/results/2-after.webp", note: "" },
+    { before: "assets/results/3-before.webp", after: "assets/results/3-after.webp", note: "" },
+    { before: "assets/results/4-before.webp", after: "assets/results/4-after.webp", note: "" }
   ],
 
   /* חבילות. price: null → מוצג "מחיר בהצעה אישית" */

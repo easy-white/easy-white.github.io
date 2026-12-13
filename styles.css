@@ -435,7 +435,7 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
 .results { background: var(--bg); }
 .ba-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 720px) { .ba-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } }
-@media (min-width: 1100px) { .ba-grid:has(> .ba:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .ba-grid:has(> .ba:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ba { --pos: 50%; position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; background: var(--ice); box-shadow: var(--sh-1); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; isolation: isolate; }
 .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .ba__before { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos)); }

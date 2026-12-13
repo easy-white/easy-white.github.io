@@ -129,6 +129,13 @@ const results = (EW.results || []).filter((r) => r.before && r.after);
 const resEl = $('[data-results]');
 if (!results.length) $('#results')?.remove();
 else {
+  // הדמיה: תמונות להמחשה ולא של לקוחות. מסומן בכל כרטיס ובשורה מתחת לסקשן.
+  const sim = EW.resultsSimulation === true;
+  if (sim) {
+    results.forEach((r) => (r.note = 'הדמיה'));
+    $('[data-results-kicker]').textContent = 'הדמיה';
+    $('[data-results-fine]').textContent = 'התמונות הן הדמיה להמחשה בלבד ואינן תוצאות של לקוחות. התוצאה משתנה מאדם לאדם.';
+  }
   const arrows = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg>';
   resEl.innerHTML = results.map((r, i) => `
     <figure class="ba" data-reveal style="--i:${i % 3}">
