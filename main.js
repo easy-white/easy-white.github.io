@@ -153,7 +153,7 @@ railify(prosEl?.isConnected ? prosEl : null, 'pros');
 const plans = EW.packages || [];
 const plansEl = $('[data-plans]');
 const check = '<svg><use href="#i-check"/></svg>';
-const MIN = 350;
+const INC = 500; // מחיר לטיפול לחישוב פוטנציאל ההכנסה בחבילות
 const qtyN = (q) => (typeof q === 'number' ? q : parseInt(q, 10) || null);
 if (plansEl) plansEl.innerHTML = plans.map((p, i) => {
   const q = `${p.qty} עטים`;
@@ -168,7 +168,7 @@ if (plansEl) plansEl.innerHTML = plans.map((p, i) => {
       ${p.featured ? '<span class="plan__tag">מומלץ לעסק</span>' : ''}
       <div class="plan__top"><h3 class="plan__name">${esc(p.name)}</h3><span class="plan__qty"><span class="ltr">${esc(String(p.qty))}</span> עטים</span></div>
       <div class="plan__price">${price}</div>
-      ${typeof qtyN(p.qty) === 'number' ? `<p class="plan__inc"><span>פוטנציאל הכנסה מהחבילה</span><b>${String(p.qty).includes('+') ? 'מעל ' : ''}<span class="ltr">₪${fmt(qtyN(p.qty) * MIN)}</span></b><small>לפי מחיר מינימום של ₪${fmt(MIN)} לטיפול</small></p>` : ''}
+      ${typeof qtyN(p.qty) === 'number' ? `<p class="plan__inc"><span>פוטנציאל הכנסה מהחבילה</span><b>${String(p.qty).includes('+') ? 'מעל ' : ''}<span class="ltr">₪${fmt(qtyN(p.qty) * INC)}</span></b><small>לפי ₪${fmt(INC)} לטיפול</small></p>` : ''}
       <ul>${(p.perks || []).map((k) => `<li>${check}${esc(k)}</li>`).join('')}</ul>
       <a class="btn ${p.featured ? 'btn--dark' : 'btn--line'} btn--lg btn--block" href="${esc(href)}" ${ext} data-plan="${esc(p.name)}">להזמנת חבילת ${esc(p.name)}</a>
     </article>`;
