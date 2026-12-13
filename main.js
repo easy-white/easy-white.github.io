@@ -132,7 +132,6 @@ else {
   // הדמיה: תמונות להמחשה ולא של לקוחות. מסומן בכל כרטיס ובשורה מתחת לסקשן.
   const sim = EW.resultsSimulation === true;
   if (sim) {
-    results.forEach((r) => (r.note = 'הדמיה'));
     $('[data-results-kicker]').textContent = 'הדמיה';
     $('[data-results-fine]')?.remove();
   }
