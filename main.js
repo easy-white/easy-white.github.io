@@ -153,6 +153,8 @@ railify(prosEl?.isConnected ? prosEl : null, 'pros');
 const plans = EW.packages || [];
 const plansEl = $('[data-plans]');
 const check = '<svg><use href="#i-check"/></svg>';
+const MIN = 350;
+const qtyN = (q) => (typeof q === 'number' ? q : parseInt(q, 10) || null);
 if (plansEl) plansEl.innerHTML = plans.map((p, i) => {
   const q = `${p.qty} עטים`;
   const msg = `היי Easy White, אנחנו מתעניינים בחבילת "${p.name}" (${q}) לעסק.`;
@@ -166,6 +168,7 @@ if (plansEl) plansEl.innerHTML = plans.map((p, i) => {
       ${p.featured ? '<span class="plan__tag">מומלץ לעסק</span>' : ''}
       <div class="plan__top"><h3 class="plan__name">${esc(p.name)}</h3><span class="plan__qty"><span class="ltr">${esc(String(p.qty))}</span> עטים</span></div>
       <div class="plan__price">${price}</div>
+      ${typeof qtyN(p.qty) === 'number' ? `<p class="plan__inc"><span>פוטנציאל הכנסה מהחבילה</span><b>${String(p.qty).includes('+') ? 'מעל ' : ''}<span class="ltr">₪${fmt(qtyN(p.qty) * MIN)}</span></b><small>לפי מחיר מינימום של ₪${fmt(MIN)} לטיפול</small></p>` : ''}
       <ul>${(p.perks || []).map((k) => `<li>${check}${esc(k)}</li>`).join('')}</ul>
       <a class="btn ${p.featured ? 'btn--dark' : 'btn--line'} btn--lg btn--block" href="${esc(href)}" ${ext} data-plan="${esc(p.name)}">להזמנת חבילת ${esc(p.name)}</a>
     </article>`;
@@ -192,6 +195,8 @@ if (cp && cw) {
     const target = Math.round(cp.value * cw.value * 4.33);
     year.textContent = fmt(target * 12);
     const pens = $('[data-calc-pens]'); if (pens) pens.textContent = fmt(Math.round(cw.value * 4.33));
+    const pack = $('[data-calc-pack]'), trial = qtyN(plans[0]?.qty);
+    if (pack && trial) { const w = Math.max(1, Math.round(trial / cw.value)); pack.textContent = `חבילת ${plans[0].name} (${trial} עטים) מספיקה לכ־${w === 1 ? 'שבוע' : fmt(w) + ' שבועות'} בקצב הזה`; }
     cancelAnimationFrame(raf);
     const from = shown, t0 = performance.now();
     const step = (t) => {
@@ -251,6 +256,7 @@ function onScroll() {
   const past = hero ? hero.getBoundingClientRect().bottom < innerHeight * .35 : scrollY > 400;
   const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top < innerHeight * .75 && r.bottom > innerHeight * .25; };
   dock?.classList.toggle('is-on', past && !inView(contact) && !inView(pk));
+  $('[data-fab]')?.classList.toggle('is-on', past && !inView(contact) && !inView(pk));
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
