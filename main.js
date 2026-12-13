@@ -124,6 +124,44 @@ else {
   });
 }
 
+/* ---------- Before / after ---------- */
+const results = (EW.results || []).filter((r) => r.before && r.after);
+const resEl = $('[data-results]');
+if (!results.length) $('#results')?.remove();
+else {
+  const arrows = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg>';
+  resEl.innerHTML = results.map((r, i) => `
+    <figure class="ba" data-reveal style="--i:${i % 3}">
+      <img class="ba__after" src="${esc(r.after)}" alt="אחרי הטיפול" loading="lazy" draggable="false">
+      <div class="ba__before"><img src="${esc(r.before)}" alt="לפני הטיפול" loading="lazy" draggable="false"></div>
+      <span class="ba__tag ba__tag--b" aria-hidden="true">לפני</span>
+      <span class="ba__tag ba__tag--a" aria-hidden="true">אחרי</span>
+      <span class="ba__line" aria-hidden="true"><span class="ba__knob">${arrows}</span></span>
+      ${r.note ? `<span class="ba__note">${esc(r.note)}</span>` : ''}
+      <input class="ba__range" type="range" min="0" max="100" value="50" dir="ltr" aria-label="השוואה בין לפני לאחרי${r.note ? `, ${esc(r.note)}` : ''}">
+    </figure>`).join('');
+  $$('.ba', resEl).forEach((fig) => {
+    const range = $('.ba__range', fig);
+    const set = (v) => { v = Math.max(0, Math.min(100, v)); fig.style.setProperty('--pos', v + '%'); range.value = v; };
+    const fromX = (x) => { const r = fig.getBoundingClientRect(); set(((x - r.left) / r.width) * 100); };
+    range.addEventListener('input', () => set(+range.value));
+    fig.addEventListener('pointerdown', (e) => { if (e.button) return; fig.setPointerCapture(e.pointerId); fig.classList.add('is-drag'); fromX(e.clientX); });
+    fig.addEventListener('pointermove', (e) => { if (fig.hasPointerCapture(e.pointerId)) fromX(e.clientX); });
+    ['pointerup', 'pointercancel'].forEach((t) => fig.addEventListener(t, () => fig.classList.remove('is-drag')));
+    set(50);
+    // one gentle hint when it first comes into view, so people see it can be dragged
+    if (!reduced) {
+      const hio = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return; hio.disconnect();
+        const t0 = performance.now() + 500;
+        const step = (t) => { if (fig.classList.contains('is-drag')) return; const p = Math.max(0, Math.min(1, (t - t0) / 1600)); set(50 + Math.sin(p * Math.PI * 2) * 14 * (1 - p)); if (p < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      }, { threshold: .7 });
+      hio.observe(fig);
+    }
+  });
+}
+
 /* ---------- Rails: dots + arrows (RTL aware) ---------- */
 function railify(rail, key) {
   if (!rail) return;

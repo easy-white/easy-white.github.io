@@ -43,6 +43,17 @@ window.EW = {
     { name: "", business: "", city: "", quote: "", photo: "", video: "", poster: "" }
   ],
 
+  /* לפני ואחרי — תמונות אמיתיות בלבד, באישור בכתב של הלקוחה.
+     אותו טלפון, אותה תאורה, אותה זווית ואותו מרחק בשתי התמונות. בלי פילטרים ובלי עריכה.
+     שומרים בתיקייה assets/results ורושמים כאן, לדוגמה:
+     { before: "assets/results/1-before.jpg", after: "assets/results/1-after.jpg", note: "אחרי טיפול אחד" }
+     note — לא חובה. כל עוד אין תמונות, הסקשן לא מוצג באתר. */
+  results: [
+    { before: "", after: "", note: "" },
+    { before: "", after: "", note: "" },
+    { before: "", after: "", note: "" }
+  ],
+
   /* חבילות. price: null → מוצג "מחיר בהצעה אישית" */
   packages: [
     { name: "התנסות", qty: 20,    price: null, oldPrice: null, perks: ["20 עטים = 20 טיפולים", "הוראות שימוש מלאות", "מענה לשאלות בוואטסאפ"] },
