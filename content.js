@@ -9,7 +9,7 @@ window.EW = {
   sample: false,
 
   contact: {
-    whatsapp: "",   // פורמט בינלאומי בלי + ובלי מקפים, לדוגמה: 9725XXXXXXXX
+    whatsapp: "972526781777",   // פורמט בינלאומי בלי + ובלי מקפים, לדוגמה: 9725XXXXXXXX
     phone: "",      // לדוגמה: 05X-XXXXXXX
     orderUrl: "",   // קישור לעמוד תשלום. אם ריק — כפתורי ההזמנה פותחים וואטסאפ / טופס
     instagram: "",
