@@ -266,7 +266,8 @@ if (stage && media) {
     media.appendChild(v); stage.classList.add('is-video'); $('.chip--c', stage)?.remove();
   } else {
     const start = () => import('./pen3d.js')
-      .then(({ mountPen }) => { if (mountPen(media, { reduced })) stage.classList.add('is-3d'); else $('.chip--c', stage)?.remove(); })
+      .then(({ mountPen }) => { const wide = matchMedia('(min-width: 1000px)').matches;
+        if (mountPen(media, { reduced, zoom: wide ? .92 : 1, tilt: wide ? .12 : null })) stage.classList.add('is-3d'); else $('.chip--c', stage)?.remove(); })
       .catch(() => $('.chip--c', stage)?.remove());
     'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 500 }) : setTimeout(start, 150);
   }
